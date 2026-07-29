@@ -51,7 +51,7 @@
       <span>XacBank</span>
     </a>
 
-    <p class="hint">Логон дээр дарж XacBank аппаа нээнэ үү.1143</p>
+    <p class="hint">Логон дээр дарж XacBank аппаа нээнэ үү 1152</p>
   </div>
 
   <script>
@@ -61,11 +61,23 @@
       var start = Date.now();
 
       // Deep link дуудах
+      var appOpened = false;
+
+      // Хэрэв апп руу шилжсэн бол хуудас "hidden" болно — энэ тохиолдолд store руу чиглүүлэхгүй
+      function onVisibilityChange() {
+        if (document.hidden) {
+          appOpened = true;
+        }
+      }
+      document.addEventListener('visibilitychange', onVisibilityChange);
+      window.addEventListener('blur', function () { appOpened = true; });
+
       window.location.href = url;
 
       // Апп нээгдээгүй бол (жишээ нь app store руу чиглүүлэх)
       setTimeout(function () {
-        if (Date.now() - start < 2000) {
+        document.removeEventListener('visibilitychange', onVisibilityChange);
+        if (!appOpened && Date.now() - start < 2500) {
           // App суугаагүй тохиолдолд store руу чиглүүлэх
           var ua = navigator.userAgent || navigator.vendor;
           if (/android/i.test(ua)) {
@@ -74,7 +86,7 @@
             window.location.href = 'https://apps.apple.com/mn/app/xacbank/id1234567890';
           }
         }
-      }, 1500);
+      }, 2000);
     });
   </script>
 
