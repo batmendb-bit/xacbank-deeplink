@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XacBank төлбөр</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #f5f5f5;
+    }
+    .card {
+      background: #fff;
+      padding: 32px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .card h3 { margin: 0 0 20px; color: #222; }
+    .qpay-btn {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 24px;
+      border: 1px solid #ddd;
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .qpay-btn img { width: 56px; height: 56px; border-radius: 12px; }
+    .qpay-btn span { font-size: 14px; font-weight: 500; color: #222; }
+    .hint { font-size: 13px; color: #888; margin: 16px 0 0; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h3>Төлбөр төлөх</h3>
+
+    <a id="xac-link"
+       class="qpay-btn"
+       href="xacbank://q?qPay_QRcode=0002010102121531279404962794049600260710000222027540014A00000084300010108CAXBMNUB0220hQJhX90ldhhdEwaPN8W6520472105303496540430005802MN5914TESTADMINMUNKH6011ULAANBAATAR62240720hQJhX90ldhhdEwaPN8W67106QPP_QR78158487645208237717902228002016304576F">
+      <img src="https://xacbank.mn/assets/logos/logo-fill.svg" alt="XacBank">
+      <span>XacBank</span>
+    </a>
+
+    <p class="hint">Логон дээр дарж XacBank аппаа нээнэ үү</p>
+  </div>
+
+  <script>
+    document.getElementById('xac-link').addEventListener('click', function (e) {
+      e.preventDefault();
+      var url = this.getAttribute('href');
+      var start = Date.now();
+
+      // Deep link дуудах
+      window.location.href = url;
+
+      // Апп нээгдээгүй бол (жишээ нь app store руу чиглүүлэх)
+      setTimeout(function () {
+        if (Date.now() - start < 2000) {
+          // App суугаагүй тохиолдолд store руу чиглүүлэх
+          var ua = navigator.userAgent || navigator.vendor;
+          if (/android/i.test(ua)) {
+            window.location.href = 'https://play.google.com/store/apps/details?id=mn.xac.mobile';
+          } else if (/iPad|iPhone|iPod/.test(ua)) {
+            window.location.href = 'https://apps.apple.com/mn/app/xacbank/id1234567890';
+          }
+        }
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
